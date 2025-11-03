@@ -1,0 +1,71 @@
+#############################################################
+#                                                           #
+# Copyright (c) 2022, University of California, Los Angeles #
+#                                                           #
+# Authors: Kenny J. Chen, Brett T. Lopez                    #
+# Contact: kennyjchen@ucla.edu, btlopez@ucla.edu            #
+#                                                           #
+#############################################################
+
+dlo:
+
+  odomNode:
+
+    initialPose:
+      use: false        
+      position:
+        x: 59.664
+        y: 5.134
+        z: 1.600
+      orientation:
+        w: 0.719
+        x: -0.016
+        y: -0.026
+        z: -0.694
+
+    preprocessing:
+      cropBoxFilter:
+        use: true
+        size: 2.0
+      voxelFilter:
+        scan:
+          use: true
+          res: 0.3  
+        submap:
+          use: false
+          res: 0.6
+
+    keyframe:
+      threshD: 10.0
+      threshR: 45.0
+
+    submap:
+      keyframe:
+        knn: 8
+        kcv: 8
+        kcc: 8
+
+    imu:
+      calibTime: 4
+      bufferSize: 2000
+
+    gicp:
+      minNumPoints: 10
+      s2s:
+        kCorrespondences: 10
+        maxCorrespondenceDistance: 1.0
+        maxIterations: 32
+        transformationEpsilon: 0.01
+        euclideanFitnessEpsilon: 0.01
+        ransac:
+          iterations: 5
+          outlierRejectionThresh: 1.0
+      s2m:
+        kCorrespondences: 20
+        maxCorrespondenceDistance: 0.5
+        maxIterations: 32
+        transformationEpsilon: 0.01
+        euclideanFitnessEpsilon: 0.01
+        ransac:
+          iterations: 5
+          outlierRejectionThresh: 1.0
